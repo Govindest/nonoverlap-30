@@ -18,3 +18,11 @@ length 31, and 185.59 and 119.14 seconds at length 32. The runs used
 Apple clang 21.0.0 on Darwin arm64 under variable background load.
 The recorded times exclude compilation and are not platform limits.
 [Receipts and commands](extension/FOLLOW_UP.md)
+
+# Length 33
+
+The direct and quadratic traversals visited 2,981,665,673 and
+2,287,655,803 nodes respectively. The length-33 replay uses a
+4,000,000,000-node ceiling per implementation and a two-hour wall
+limit per executable. An incomplete run fails rather than certifying
+an upper bound.

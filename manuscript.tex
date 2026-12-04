@@ -4,9 +4,9 @@
 \usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\title{Exact maxima and extremizer counts for binary non-overlapping codes of lengths 30--32}
+\title{Exact maxima and extremizer counts for binary non-overlapping codes of lengths 30--33}
 \author{MathLab research draft}
-\date{December 3, 2026}
+\date{December 4, 2026}
 \begin{document}
 \maketitle
 
@@ -23,6 +23,8 @@ $2^{3{,}919{,}946}$. The same framework with a quadratic optimization
 one step before the midpoint gives exact maxima $14{,}564{,}533$ and
 $28{,}074{,}040$ at lengths $31$ and $32$, attained by
 $2^{7{,}555{,}937}$ and $2^{14{,}564{,}535}$ distinct codes, respectively.
+At length $33$, the two independent traversals give $54{,}114{,}452$
+and the exact count $2^{28{,}074{,}042}$.
 \end{abstract}
 
 \begin{theorem}
@@ -249,9 +251,9 @@ ending in at least four ones. All codes from the first profile
 contain $00001\,1^{21}\,0001$ in their fixed part, which distinguishes
 the profiles directly.
 
-\section{Lengths 31 and 32}
-The same run-four construction gives $f_{26}$ and $f_{27}$ as lower
-bounds at lengths 31 and 32. The direct verifier extends the exhaustive
+\section{Lengths 31 through 33}
+The same run-four construction gives $f_{26}$, $f_{27}$, and $f_{28}$ as lower
+bounds at lengths 31, 32, and 33. The direct verifier extends the exhaustive
 prefix search above, compares each upper bound to the incumbent, and
 prunes only for a strict deficit. A second implementation maintains
 the fixed-pair sums incrementally and finishes each final prefix by
@@ -265,6 +267,7 @@ Length & Direct nodes & Quadratic nodes & Optimum\\
 \midrule
 31 & 64,958,164 & 58,564,027 & 14,564,533\\
 32 & 309,592,049 & 308,811,243 & 28,074,040\\
+33 & 2,981,665,673 & 2,287,655,803 & 54,114,452\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -284,10 +287,10 @@ quadratics. Their clipped vertex neighbors suffice for exact
 optimization, with tied maximizing integers retained.
 
 The unique normalized maximizing profiles are $(1,1,1,1,0,\ldots,0)$.
-At both lengths all splits through $n-2$ are one-sided and forced
+At all three lengths all splits through $n-2$ are one-sided and forced
 once a swap and a first-letter orientation are chosen. The last
 split is arbitrary because $l_1=r_1=1$. Its available sizes are
-$7{,}555{,}935$ and $14{,}564{,}533$ respectively. The exceptional
+$7{,}555{,}935$, $14{,}564{,}533$, and $28{,}074{,}040$ respectively. The exceptional
 midpoint collision in \cite[Proposition~9]{smm} is impossible for
 odd length and is excluded at 32 by the midpoint size 773. This
 proves the stated counts. The files under \texttt{extension/}

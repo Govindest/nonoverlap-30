@@ -45,3 +45,7 @@ The lower code is the classical marker construction in the orientation of Chee, 
 See [runtime receipt](RUNTIME.md) for measured local verification times.
 Wall time depends on hardware and compiler. Verify source and receipt
 integrity with `shasum -a 256 -c SHA256SUMS`.
+
+## Length 33 extension
+
+[Verified length 33 result and replay instructions](LENGTH_33.md).
