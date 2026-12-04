@@ -1,0 +1,21 @@
+length 51
+run-four (7302365621709, 4, 3788394725871, [], [50])
+best scanned marker-prefix continuation (8739089177552, 5, 4445228523648, [], [50])
+length 52
+run-four (14075762303480, 4, 7302365621709, [], [51])
+best scanned marker-prefix continuation (17180596958496, 5, 8739089177552, [], [51])
+length 53
+run-four (27348340665972, 4, 14018383659444, [27], [52])
+best scanned marker-prefix continuation (33776164295072, 5, 17180596958496, [], [52])
+length 54
+run-four (52715621560128, 4, 27021303299716, [28], [53])
+best scanned marker-prefix continuation (66402190636545, 5, 33776164295072, [], [53])
+length 55
+run-four (103631902285785, 4, 52502431485744, [29, 28], [54])
+best scanned marker-prefix continuation (130543269591313, 5, 66402190636545, [], [54])
+length 56
+run-four (199756914287913, 4, 101201690551299, [30, 29], [55])
+best scanned marker-prefix continuation (256641310658978, 5, 130543269591313, [], [55])
+length 57
+run-four (396256988931504, 4, 199177997670559, [31, 30, 29], [56])
+best scanned marker-prefix continuation (504543532140404, 5, 256641310658978, [], [56])

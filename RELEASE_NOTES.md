@@ -1,10 +1,11 @@
-# v1.0.0 — Exact binary non-overlapping codes of length 30
+# v1.1.0 — Exact binary non-overlapping codes of lengths 30–32
 
-The maximum size is 7,555,935 and exactly 2^3,919,946 codes attain it on
-the labelled binary alphabet. The previously published construction gives
-the lower bound. The unrestricted upper bound and code count follow from
-two independent exact traversals, and the published criterion for counting
-distinct codes from optimal partition profiles.
+The exact maxima are 7,555,935, 14,564,533 and 28,074,040, attained by
+exactly 2^3,919,946, 2^7,555,937 and 2^14,564,535 codes on the labelled
+binary alphabet. The published marker construction provides the lower
+bounds. Two independent exact traversals at each length supply the
+unrestricted upper bounds and all maximizing early profiles. The
+published representation criterion allows the profiles to be counted.
 
 This snapshot includes the proof manuscript, source, verifier implementations,
 recorded outputs and a primary-source priority audit. The checkers run

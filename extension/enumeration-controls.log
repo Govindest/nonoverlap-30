@@ -1,0 +1,9 @@
+3 1 [(1, 1)] 4 False 8
+4 1 [(1, 2)] 8 True 8
+5 2 [(1, 2)] 8 False 8
+6 3 [(2, 2)] 16 False 16
+7 5 [(2, 2), (3, 2)] 48 False 32
+8 8 [(3, 2), (4, 4), (5, 2)] 288 False 128
+9 14 [(5, 2), (6, 4), (7, 2)] 1152 False 1024
+10 24 [(13, 2)] 32768 False 65536
+Lexicographic completion matched 96 exhaustive tail comparisons

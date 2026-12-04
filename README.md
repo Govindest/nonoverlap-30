@@ -1,12 +1,20 @@
-# The exact maximum for binary non-overlapping codes of length 30
+# Exact binary non-overlapping codes of lengths 30–32
 
-The maximum is **7,555,935** under the usual full proper-overlap prohibition, including overlaps between a word and itself. The established marker construction already realizes this count. The matching unrestricted upper bound completes the length-30 entry, and exactly **$2^{3,919,946}$** distinct sets on the labelled binary alphabet attain it.
+The table uses the full proper-overlap prohibition, including overlaps between a word and itself. The established marker construction supplies each lower bound. Independent exact traversals certify the unrestricted maxima and determine the profiles used to count attaining sets on the labelled alphabet.
+
+| Length | Maximum | Number attaining |
+| ---: | ---: | ---: |
+| 30 | 7,555,935 | $2^{3,919,946}$ |
+| 31 | 14,564,533 | $2^{7,555,937}$ |
+| 32 | 28,074,040 | $2^{14,564,535}$ |
 
 - [Proof manuscript](manuscript.pdf) and [LaTeX source](manuscript.tex)
 - [Primary-source priority audit](NOVELTY_AUDIT.md)
 - [Adversarial priority, prior algorithms and significance audit](HOSTILE_NOVELTY_AUDIT.md)
 
 ## Reproduce
+
+For lengths 31 and 32, see the [complete replay commands and bounds proof](extension/FOLLOW_UP.md) and the [enumeration and continuation tests](extension/ENUMERATION_STRUCTURE.md). The following commands check length 30.
 
 Use Python 3.9 or newer and a C++17 GCC or Clang compiler available as `g++`. The verifier runs without third-party Python dependencies or downloads.
 

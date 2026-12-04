@@ -1,0 +1,22 @@
+Length 31, marker lower bound 14564533, symmetry by swapping split lists
+AT LEAST 14564533 midpoint left 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0
+depth visited cut
+1 1 0
+2 1 0
+3 2 0
+4 4 0
+5 10 0
+6 31 1
+7 140 1
+8 960 11
+9 10642 158
+10 190522 55744
+11 4255204 3936624
+12 17204341 16927564
+13 29119833 29078197
+14 7782336 7765674
+15 6394137 6394136
+EXHAUSTED visited 64958164, incumbent 14564533
+real 23.68
+user 22.00
+sys 0.30

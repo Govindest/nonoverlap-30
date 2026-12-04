@@ -11,3 +11,10 @@ through each row, in bytes on macOS. All four commands exited successfully.
 | `python3 extremizer_count.py` | 9.60 | 127,549,440 |
 | `python3 review_checks.py` | 2.71 | 127,549,440 |
 | `python3 prior_bounds.py` | 0.04 | 127,549,440 |
+# Lengths 31 and 32
+
+The direct and quadratic replays took 23.68 and 20.99 seconds at
+length 31, and 185.59 and 119.14 seconds at length 32. The runs used
+Apple clang 21.0.0 on Darwin arm64 under variable background load.
+The recorded times exclude compilation and are not platform limits.
+[Receipts and commands](extension/FOLLOW_UP.md)

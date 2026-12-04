@@ -4,7 +4,7 @@
 \usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\title{The exact maximum of a length-30 binary non-overlapping code}
+\title{Exact maxima and extremizer counts for binary non-overlapping codes of lengths 30--32}
 \author{MathLab research draft}
 \date{December 3, 2026}
 \begin{document}
@@ -19,7 +19,10 @@ exhaustive integer computation on the nested split representation.
 An upper bound on partial splits prunes the search before the established
 exact continuation at the midpoint. Retaining ties also gives the number
 of distinct maximum codes on the labelled binary alphabet,
-$2^{3{,}919{,}946}$.
+$2^{3{,}919{,}946}$. The same framework with a quadratic optimization
+one step before the midpoint gives exact maxima $14{,}564{,}533$ and
+$28{,}074{,}040$ at lengths $31$ and $32$, attained by
+$2^{7{,}555{,}937}$ and $2^{14{,}564{,}535}$ distinct codes, respectively.
 \end{abstract}
 
 \begin{theorem}
@@ -245,6 +248,64 @@ from reversal followed by bit complementation and has every word
 ending in at least four ones. All codes from the first profile
 contain $00001\,1^{21}\,0001$ in their fixed part, which distinguishes
 the profiles directly.
+
+\section{Lengths 31 and 32}
+The same run-four construction gives $f_{26}$ and $f_{27}$ as lower
+bounds at lengths 31 and 32. The direct verifier extends the exhaustive
+prefix search above, compares each upper bound to the incumbent, and
+prunes only for a strict deficit. A second implementation maintains
+the fixed-pair sums incrementally and finishes each final prefix by
+integer quadratic optimization. Both completed the full search and
+retained all swap-normalized maximizing midpoint profiles.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Length & Direct nodes & Quadratic nodes & Optimum\\
+\midrule
+31 & 64,958,164 & 58,564,027 & 14,564,533\\
+32 & 309,592,049 & 308,811,243 & 28,074,040\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To justify the quadratic step, write $n=2m$ or $2m+1$ and fix all
+splits through $m-1$. Put $x=l_m$, $s=S_m$ and $r_m=s-x$.
+For even $n$, the only term with both lengths beyond the fixed
+prefix is the diagonal $x(s-x)$ in the objective. Eliminating the
+other free lengths in decreasing order leaves this diagonal and
+an affine function of $x$. For odd $n$ the additional free pair
+is $(m,m+1)$, and the diagonal at degree $2m$ has multiplier one.
+The available size at $m+1$ is independent of $x$ because the
+binary first-letter counts are both one. The optimal split at
+$m+1$ selects the larger of two affine coefficients in $x$.
+The objective is therefore a maximum of two strictly concave
+quadratics. Their clipped vertex neighbors suffice for exact
+optimization, with tied maximizing integers retained.
+
+The unique normalized maximizing profiles are $(1,1,1,1,0,\ldots,0)$.
+At both lengths all splits through $n-2$ are one-sided and forced
+once a swap and a first-letter orientation are chosen. The last
+split is arbitrary because $l_1=r_1=1$. Its available sizes are
+$7{,}555{,}935$ and $14{,}564{,}533$ respectively. The exceptional
+midpoint collision in \cite[Proposition~9]{smm} is impossible for
+odd length and is excluded at 32 by the midpoint size 773. This
+proves the stated counts. The files under \texttt{extension/}
+include the algorithms, bounds proof and all replay instructions.
+
+\section{What the counts say about the previous optimum}
+The penultimate set is itself a code of length $n-1$, and its size
+is at most the previous maximum. Suppose that the optimal profiles
+through length $n-2$ form one asymmetric orbit under exchange of the
+two count lists and that all their earlier splits are one-sided.
+If the split representation is injective on these extremizers, the
+number of labelled maximum codes is $4\cdot 2^s$, with $s$ their
+common penultimate size. The observed formula $2^{C(n-1)+2}$ follows
+in this regime exactly when the truncation attains the previous
+maximum. In general one must sum the binomial weights of each
+profile as in \cite[Proposition~11]{smm}. For example at length 7
+the exact count is 48 and the proposed formula gives 32. At length
+10 the count is $2^{15}$ and the formula gives $2^{16}$.
 
 \section*{Disclosure and status}
 OpenAI Codex contributed substantively to the proof development,

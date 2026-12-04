@@ -1,0 +1,15 @@
+marker 2: first negative sign at deficit 5
+  n=9: marker 13; optimal after fixed marker prefix 13
+  n=11: marker 34; optimal after fixed marker prefix 40
+marker 3: first negative sign at deficit 11
+  n=21: marker 19513; optimal after fixed marker prefix 19513
+  n=23: marker 66012; optimal after fixed marker prefix 67146
+marker 4: first negative sign at deficit 26
+  n=51: marker 7302365621709; optimal after fixed marker prefix 7302365621709
+  n=53: marker 27131904192124; optimal after fixed marker prefix 27348340665972
+marker 5: first negative sign at deficit 57
+  n=113: marker 13897447742941279754479087777360; optimal after fixed marker prefix 13897447742941279754479087777360
+  n=115: marker 53712974969234899627372397218021; optimal after fixed marker prefix 53919594835536542715855374530981
+marker 6: first negative sign at deficit 120
+  n=239: marker 532060264836430203604722791186741213623549862448652123592670060480573; optimal after fixed marker prefix 532060264836430203604722791186741213623549862448652123592670060480573
+  n=241: marker 2093444795138401894892130339789858020450242398121119079359771245446188; optimal after fixed marker prefix 2097425186738571945986974940476061864515328960689248578280830131129204
