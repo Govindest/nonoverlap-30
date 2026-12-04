@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The exact maximum of a length-30 binary non-overlapping code}
+\author{MathLab research draft}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A binary non-overlapping code is a set of words in which no nonempty
+proper prefix of any word occurs as a suffix of any word of the set.
+We determine the maximum size at word length $30$ to be $7{,}555{,}935$.
+This size was attained by a known code. The matching upper bound is an
+exhaustive integer computation on the nested split representation.
+An upper bound on partial splits prunes the search before the established
+exact continuation at the midpoint. Retaining ties also gives the number
+of distinct maximum codes on the labelled binary alphabet,
+$2^{3{,}919{,}946}$.
+\end{abstract}
+
+\begin{theorem}
+Let $C\subseteq\{0,1\}^{30}$. Suppose that for every ordered pair
+$(u,v)\in C^2$ and every $1\le j<30$, the length-$j$ prefix of $u$ differs
+from the length-$j$ suffix of $v$. Then $|C|\le7{,}555{,}935$.
+Equality is attained.
+There are exactly $2^{3{,}919{,}946}$ distinct attaining sets $C$.
+\end{theorem}
+
+Chee, Kiah, Purkayastha, and Wang already gave a code of this size in
+Table I of \cite{chee}. Stanovnik, Mo\v skon, and Mraz computed the exact
+binary values through length 29, leaving 30 as a lower-bound entry in
+Table 2 of \cite{smm}. Stanovnik's dissertation similarly marks the
+entry as unresolved \cite[Table~5.2]{thesis}. Blackburn's later
+asymptotic analysis records the same cutoff for exact finite results
+\cite[Section~1]{blackburn}. The opening sentence of \cite[Section~6]{smm}
+includes length $30$ in the range solved, while its own Table~2 entry
+marks the determination incomplete. Its closing paragraph explains that
+the length-$30$ construction came from imposing the restriction proposed
+in its Conjecture~1. We use the decomposition of
+Fimmel et al.\ \cite{fimmel} and the exact integer program of
+Stanovnik et al.\ \cite[Proposition~10]{smm}. A split proof is included
+below so the verifier's coverage is explicit.
+
+\section{An attaining code}
+Use the set of words $00001\,u\,1$, where $u$ has length $24$ and
+avoids $0000$. Every codeword contains $0000$ only at its initial
+position. Therefore a prefix of length at least four cannot occur as a
+proper suffix. Shorter prefixes end in zero, while every suffix ends
+in one. The tails $u1$ are in bijection with compositions of $25$ with
+parts $1,2,3,4$, by cutting the tail after each one. Their count is
+$f_{25}=7{,}555{,}935$, with
+$f_0=1$, $f_j=0$ for $j<0$, and
+$f_j=f_{j-1}+f_{j-2}+f_{j-3}+f_{j-4}$ for $j>0$.
+
+\section{Completeness of the integer model}
+Write $n=30$ throughout the computation. Any nonempty binary code
+has disjoint first-letter and last-letter sets. Complementing all words
+if necessary, take these sets to be $L_1=\{0\}$ and $R_1=\{1\}$.
+For $2\le i<n$ inductively define and partition
+\[
+A_i=\bigcup_{j=1}^{i-1} L_jR_{i-j} = L_i\mathbin{\dot\cup}R_i .
+\]
+The top-level set $A_n$ is defined by the same union and left
+unpartitioned.
+
+For containment of $C$, at each split put every available proper
+prefix of a member of $C$ into $L_i$ and every available proper suffix
+into $R_i$. These demands are disjoint by the hypothesis. For each
+word of $C$, begin with its decomposition into single-letter blocks.
+As long as more than one block remains, its first block is tagged
+$L$ because it is a proper prefix, and its last is tagged $R$
+because it is a proper suffix. Hence there is an adjacent $LR$ pair.
+Joining the pair gives an available block with a tag prescribed by
+the partition whenever it has length below $n$. The final merge
+places the word in $A_n$.
+
+For the converse and the cardinality identity, track adjacent $LR$
+merges in any host string, permitting a merge only when the result
+has length at most $n$ and freezing length-$n$ blocks. Every move
+decreases the block count. Two available moves with different
+positions share no block, since a shared block would require both
+tags. Both moves can therefore be performed in either order with the
+same resulting forest of ordered binary trees. Induction on the
+block count gives a unique terminal forest, by comparing different
+first moves after their common two-move successor. Any proposed
+parse of a substring can be executed internally first and then
+extended to a terminal forest. A substring's interval cannot have two
+different root splits in a single such forest, whose intervals are
+nested or disjoint. This proves disjointness of the union defining
+each $A_i$. Two overlapping $A_n$ words would, when placed together
+at their overlap, give two crossing intervals. Thus $A_n$ is itself
+a non-overlapping code.
+
+Set $l_i=|L_i|$, $r_i=|R_i|$, and
+\[
+ S_i=\sum_{j=1}^{i-1} l_j r_{i-j}.
+\]
+We have $l_1=r_1=1$. Every successive choice of integer
+$0\le l_i\le S_i$ with $r_i=S_i-l_i$ is realizable by a partition.
+Consequently the unrestricted optimum is exactly the maximum possible
+$S_n$ under these rules.
+
+\section{A ceiling for each fixed prefix}
+Suppose the sizes through $d$ are fixed. Let
+$B_i=\sum_{j+k=i,\,j,k\le d}l_j r_k$. For each free length
+$i=d+1,\ldots,n-d-1$ establish a majorant $U_i\ge S_i$ in increasing
+order. Start with $B_i$, add
+$\max(l_j,r_j)U_k$ for each pair $j\le d<k$ with $j+k=i$,
+add $U_jU_k$ for each $d<j<k$ with $j+k=i$, and add
+$\lfloor U_j^2/4\rfloor$ for the diagonal $d<j$ with $2j=i$.
+The mixed pair bound uses $l_k+r_k=S_k$, the two-free unequal
+bound follows by expanding $S_jS_k$, and the diagonal from maximizing
+$l_j(S_j-l_j)$ over the integers. Induction gives $U_i\ge S_i$.
+Any two free lengths contributing to a degree at most $n$ are
+within the computed range.
+
+Let $D_i$ be $B_i$ plus the upper contributions from pairs with both
+lengths free. Keep the mixed terms exact:
+\[
+ S_i \le D_i+\sum_{\substack{j+k=i\\j\le d<k}}
+        (l_jr_k+r_jl_k).
+\]
+Starting with the right-hand side for $S_n$, eliminate each free
+length $i$ from $n-1$ down to $d+1$. At that step its left and
+right split sizes have coefficients
+\[
+ c_L(i)=\mathbf{1}_{n-i\le d}\,r_{n-i}
+     +\sum_{\substack{j\le d\\i+j<n}} r_j g_{i+j},
+ \qquad
+ c_R(i)=\mathbf{1}_{n-i\le d}\,l_{n-i}
+     +\sum_{\substack{j\le d\\i+j<n}} l_j g_{i+j}.
+\]
+Set $g_i=\max(c_L(i),c_R(i))$. Then
+$c_L(i)l_i+c_R(i)r_i\le g_i S_i$, so the preceding bound for
+$S_i$ propagates the inequality using nonnegative coefficients.
+The resulting ceiling is $D_n+\sum_{i=d+1}^{n-1}g_i D_i$.
+When $d=15$, both-free terms in all degrees up to $30$ are absent
+since both indices would exceed 15. The ceiling is then attainable:
+in increasing order allocate the whole available size $S_i$ to
+the side with larger coefficient at that length. This is the one-sided
+optimal continuation of \cite[Theorem~15 and Appendix~A]{smm}. The
+pre-midpoint ceiling is the part used here to prune the exact computation.
+It still branches over all split sizes at the midpoint. For example,
+at length $10$ and fixed $(l_1,l_2,l_3,l_4)=(1,0,1,1)$, the
+short-instance control gives continuation optima $21,22,21$ for
+$l_5=0,1,2$, respectively.
+
+\section{Exact computation}
+Let $M=7{,}555{,}935$. Beginning at $l_1=r_1=1$, at each step
+visit all integers $l_{d+1}\in[0,S_{d+1}]$. In the first pass,
+discard branches whose ceiling is strictly below $M$. The first
+cut counts at depths 6 through 10 are $2,2,28,488,270818$.
+The surviving level-10 prefixes number $107{,}924$. For each
+such prefix, refine until a ceiling is at most $M$ or depth~15 is
+reached. At every node the minimum of its own ceiling and the maximum
+of all children's ceilings is a valid ceiling for its subtree.
+The upper computation visits all roots and reports no unscanned
+branches. Table~\ref{tab:replay} records the complete weak-cut replay.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Depth & Visited & Cut at $\le M$ & Max cut ceiling\\
+\midrule
+10 & 107924 & 0 & --\\
+11 & 3354522 & 3084172 & 7555935\\
+12 & 15315814 & 15276594 & 7555932\\
+13 & 4184312 & 4173668 & 7555935\\
+14 & 2085560 & 2085412 & 7555875\\
+15 & 59060 & 59060 & 7555935\\
+\bottomrule
+\end{tabular}
+\caption{All surviving fixed-split prefixes were covered.}
+\label{tab:replay}
+\end{table}
+
+The supplied C++17 arithmetic checks every potentially overflowing
+sum and product and every subtraction in the incremental update of
+$B_i$. The Python wrapper checks the lower count and the full replay
+receipt. An independent C++ traversal visits split sizes in increasing order,
+recomputes each residual from its fixed prefix, and reproduces the
+exhaustive bound and the counts in Table~\ref{tab:replay}.
+
+\section{Counting maximum codes}
+Both traversals can use a strict cutoff, which discards a prefix only
+when its ceiling is below $M$. At depth $15$, the exact continuation
+leaves precisely two profiles. In the orientation $L_1=\{0\}$ and
+$R_1=\{1\}$, one has left counts
+\[
+ (1,0,0,0,1,1,2,4,8,15,29,56,108,208,401).
+\]
+The other exchanges the left and right counts, keeping the same
+first-letter orientation. For the first profile the recurrence gives
+$r_1=r_2=r_3=r_4=1$ and $r_5=\cdots=r_{15}=0$.
+Consequently every partition through depth $15$ is uniquely determined
+in this orientation.
+
+The difference between the exact continuation ceiling and any tail
+value is the sum of the nonnegative losses
+\[
+ \sum_{i=16}^{29}
+ \bigl(g_i(l_i+r_i)-c_L(i)l_i-c_R(i)r_i\bigr).
+\]
+This follows by reversing the elimination with equality in the formula
+for $S_i$, since there are no terms with both indices free. For the first
+profile the coefficient differences $c_L(i)-c_R(i)$ from $i=16$ to $29$
+are
+\[
+ (1336,754,423,236,131,72,40,22,12,6,4,2,1,0).
+\]
+Thus an attaining continuation puts every available word on the left
+through level $28$ and partitions level $29$ arbitrarily. The reversed
+signs give the corresponding statement with the sides interchanged.
+Both profiles give $S_{29}=3{,}919{,}944$. Each therefore gives
+$2^{3{,}919{,}944}$ partition systems for a fixed first-letter orientation.
+
+By \cite[Propositions~9 and~11]{smm}, duplicate representations here
+would require an available set of size one at the midpoint. Both
+profiles instead have $S_{15}=401$. The two profiles differ below the
+midpoint, and the two choices of first-letter orientation give disjoint
+sets of codes. Thus the total number of distinct attaining sets on the
+labelled alphabet is $4\cdot 2^{3{,}919{,}944}$. The standalone
+counting verifier extracts the profiles from the strict traversal and
+checks the tail coefficient signs and partition sizes.
+
+In the first profile, the right sets at lengths one through four
+are singletons containing $1$, $01$, $001$, and $0001$, respectively.
+For $5\le i\le28$, the words of $L_i$ start with $00001$ and then
+concatenate these blocks to length $i$. The same description gives
+the available set $A_{29}$. The final code has fixed part
+\[
+ L_{28}R_2\cup L_{27}R_3\cup L_{26}R_4.
+\]
+Each $w\in A_{29}$ independently contributes either $w1$ or $0w$.
+The former starts with exactly four zeros, the latter with five,
+and both maps are injective. The fixed words start with four zeros
+and end in $01$, while $w1$ ends in $11$. Hence the choices give
+distinct codes. The second profile comes
+from reversal followed by bit complementation and has every word
+ending in at least four ones. All codes from the first profile
+contain $00001\,1^{21}\,0001$ in their fixed part, which distinguishes
+the profiles directly.
+
+\section*{Disclosure and status}
+OpenAI Codex contributed substantively to the proof development,
+pruning design, implementation, exact checks, literature review, and
+writing. MathLab prepared this draft at Govind Ramanan's direction.
+The proof is computational. Attribution of human authorship and
+independent human review remains pending.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{chee} Y. M. Chee, H. M. Kiah, P. Purkayastha, and C. Wang.
+Cross-bifix-free codes within a constant factor of optimality.
+\emph{IEEE Transactions on Information Theory} 59 (2013), 4668--4674.
+\url{https://arxiv.org/abs/1209.0236}.
+\bibitem{fimmel} E. Fimmel, C. J. Michel, F. Pirot, J.-S. Sereni, and
+L. Str\"ungmann. Comma-free codes over finite alphabets. 2019.
+\url{https://hal.science/hal-02376793}.
+\bibitem{smm} L. Stanovnik, M. Mo\v skon, and M. Mraz.
+In search of maximum non-overlapping codes.
+\emph{Designs, Codes and Cryptography} 92 (2024), 1299--1326.
+\url{https://doi.org/10.1007/s10623-023-01344-z}.
+\bibitem{thesis} L. Stanovnik. \emph{Maximal non-overlapping codes as
+DNA-based storage addresses}. University of Ljubljana, 2025.
+\url{https://hdl.handle.net/20.500.12556/RUL-175231}.
+\bibitem{blackburn} S. R. Blackburn.
+A tight upper bound on non-overlapping codes. November 2026.
+\url{https://arxiv.org/abs/2611.21913v2}.
+\end{thebibliography}
+\end{document}

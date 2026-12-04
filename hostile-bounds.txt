@@ -1,0 +1,4 @@
+Levenshtein: 13390727
+Bajic–Loncar-Turukalo variance: 18199013
+Blackburn finite with lambda controls: (11518390, 21)
+Blackburn finite with known short optima: (9413216, 26)
