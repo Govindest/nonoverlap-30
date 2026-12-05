@@ -49,3 +49,7 @@ integrity with `shasum -a 256 -c SHA256SUMS`.
 ## Length 33 extension
 
 [Verified length 33 result and replay instructions](LENGTH_33.md).
+
+## Length 34 extension
+
+[Exact result, coverage proof, and replay archive](LENGTH_34.md).
